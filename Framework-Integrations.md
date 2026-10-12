@@ -135,7 +135,10 @@ DENSEMEM_OPERATION_KEY. Keep the exact request unchanged when rerunning them.
 
 Shared-release automation is pending merge. The release and prerelease jobs will
 call publish-python after their release gates pass, using the selected tag's exact
-source from merged main. Python versions share the server tag: v2.6.6-rc.10 becomes
+source from merged main. Reusable calls build and verify artifacts; top-level
+release jobs upload them. Manual recovery uploads directly from publish-python;
+the reusable invocation never uploads to PyPI. Python versions share the server tag:
+v2.6.6-rc.10 becomes
 2.6.6rc10 and v2.6.6 becomes 2.6.6. The source checkout's 0.0.0 version is for local
 development; release artifacts receive the selected version and exact Source URL
 without a version-bump commit.
@@ -148,7 +151,9 @@ the same shared tag. Never overwrite an existing version or accept different byt
 A broken prerelease may be yanked through a separate maintainer action.
 
 Before first publication, verify control of the densemem PyPI name and configure
-the trusted publisher for markhuangai/dense-mem, workflow publish-python.yml and
-environment pypi. The workflow verifies installed artifacts, the Python/SDK matrix,
+three trusted publishers for markhuangai/dense-mem, workflows release-rc.yml,
+release.yml and publish-python.yml, each with environment pypi. PyPI does not support
+reusable workflows as trusted publishers. The workflow verifies installed artifacts,
+the Python/SDK matrix,
 reproducibility, vulnerability scans, SBOM and provenance; it does not register
 publishers or change account settings.
