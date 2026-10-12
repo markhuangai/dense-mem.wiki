@@ -6,7 +6,7 @@ merged through [PR #563](https://github.com/markhuangai/dense-mem/pull/563);
 PyPI publication is pending. Install a verified wheel:
 
 ~~~bash
-python -m pip install /path/to/densemem-0.1.0rc1-py3-none-any.whl
+python -m pip install /path/to/densemem-VERSION-py3-none-any.whl
 ~~~
 
 ADK and LangChain adapters/extras will arrive with issues #220 and #221.
@@ -133,9 +133,22 @@ version matrix, and scripts/e2e.sh python_client for real server boundaries.
 The example scripts require DENSEMEM_ENDPOINT, DENSEMEM_TOKEN and a retained
 DENSEMEM_OPERATION_KEY. Keep the exact request unchanged when rerunning them.
 
-The manual publish-python workflow requires an existing python-vVERSION tag on
-merged main matching package metadata, verified PyPI ownership and an OIDC trusted
-publisher for this repository/workflow/environment. It verifies artifacts and
-produces provenance. Publication is independent of server releases. Never overwrite
-a package version; a broken prerelease may be yanked through a separate maintainer
-action. This implementation does not register publishers, create tags or publish.
+Shared-release automation is pending merge. The release and prerelease jobs will
+call publish-python after their release gates pass, using the selected tag's exact
+source from merged main. Python versions share the server tag: v2.6.6-rc.10 becomes
+2.6.6rc10 and v2.6.6 becomes 2.6.6. The source checkout's 0.0.0 version is for local
+development; release artifacts receive the selected version and exact Source URL
+without a version-bump commit.
+
+Compare packages/python with the last successfully published Python source on
+PyPI. Skip unchanged RCs, but publish the stable version after a Python prerelease
+even without another code change. Incomplete uploads remain eligible; verify the
+SHA-256 of existing files before retrying missing uploads. Manual recovery uses
+the same shared tag. Never overwrite an existing version or accept different bytes.
+A broken prerelease may be yanked through a separate maintainer action.
+
+Before first publication, verify control of the densemem PyPI name and configure
+the trusted publisher for markhuangai/dense-mem, workflow publish-python.yml and
+environment pypi. The workflow verifies installed artifacts, the Python/SDK matrix,
+reproducibility, vulnerability scans, SBOM and provenance; it does not register
+publishers or change account settings.

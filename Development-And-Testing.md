@@ -217,10 +217,15 @@ substitution or new deterministic evaluation waiver is approved. Changes to
 semantic content, ranking or server performance return to the applicable
 evaluation gate.
 
-The manual publish-python workflow builds and verifies a tagged version already
-merged into main, generates an SBOM and provenance, and publishes through a
-verified OIDC PyPI trusted publisher. Ownership/publisher setup, tags and actual
-publication remain separate maintainer steps. The client code is merged through
+The shared-release automation is pending merge. The release and prerelease jobs
+will call publish-python with their exact tagged main source, deriving the Python
+version from the shared tag. Change detection uses the last complete Python
+publication on PyPI; unchanged RCs skip and stable promotion remains eligible.
+Require existing-file hash verification before retries and complete matching wheel
+and sdist publication afterward. Keep the clean-install/version matrix, SBOM and
+provenance gates. Its disposable test containers install Git for the real release
+source and ancestry regressions. Ownership/publisher setup and actual publication
+remain separate maintainer steps. The client code is merged through
 [PR #563](https://github.com/markhuangai/dense-mem/pull/563), and the matching wiki
 documentation is published. Keep #219 open until PyPI publication and
 `python_client` validation against the exact merged-main SHA are complete.
