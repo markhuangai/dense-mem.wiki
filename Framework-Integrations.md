@@ -150,9 +150,11 @@ SHA-256 of existing files before retrying missing uploads. Manual recovery uses
 the same shared tag. Never overwrite an existing version or accept different bytes.
 A broken prerelease may be yanked through a separate maintainer action.
 
-Before first publication, verify control of the densemem PyPI name and configure
-three trusted publishers for markhuangai/dense-mem, workflows release-rc.yml,
-release.yml and publish-python.yml, each with environment pypi. PyPI does not support
+Verify control of the densemem PyPI name and register trusted publishers for
+markhuangai/dense-mem, workflows release-rc.yml, release.yml and publish-python.yml,
+each with environment pypi. For a new project, configure one pending publisher for
+the first publishing workflow; after it creates the project, register the other
+two as normal project publishers before using those paths. PyPI does not support
 reusable workflows as trusted publishers. The workflow verifies installed artifacts,
 the Python/SDK matrix,
 reproducibility, vulnerability scans, SBOM and provenance; it does not register

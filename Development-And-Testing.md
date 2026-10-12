@@ -222,7 +222,9 @@ will call publish-python with their exact tagged main source, deriving the Pytho
 version from the shared tag. Reuse only artifact verification; uploads run in each
 top-level release workflow or the directly dispatched manual publisher. Configure
 trusted publishers for release-rc.yml, release.yml and publish-python.yml, each
-using environment pypi. Change detection uses the last complete Python
+using environment pypi. For a new project, bootstrap with one pending publisher,
+then register the remaining normal publishers on the created project before using
+those paths. Change detection uses the last complete Python
 publication on PyPI; unchanged RCs skip and stable promotion remains eligible.
 Require existing-file hash verification before retries and complete matching wheel
 and sdist publication afterward. Keep the clean-install/version matrix, SBOM and
